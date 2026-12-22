@@ -1,0 +1,6 @@
+from django.urls import path
+
+from . import views
+
+app_name = 'personal_training'
+urlpatterns = [path('', views.index, name='index')]

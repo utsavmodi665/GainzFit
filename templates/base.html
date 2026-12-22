@@ -1,0 +1,23 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}GainzFit{% endblock %}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+<a class="brand" href="{% url 'core:home' %}">GainzFit</a>
+<nav><a href="{% url 'fitness_programs:index' %}">Fitness programs</a><a href="{% url 'trainers:index' %}">Trainers</a><a href="{% url 'personal_training:index' %}">Personal training</a><a href="{% url 'gym_tours:index' %}">Gym tours</a><a href="{% url 'membership_enquiries:index' %}">Membership enquiries</a>
+{% if user.is_authenticated %}<a href="{% url 'members:index' %}">Member area</a>
+{% if user.is_staff %}<a href="{% url 'administration:index' %}">Staff</a>{% endif %}
+<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button>Log out</button></form>
+{% else %}<a href="{% url 'accounts:login' %}">Log in</a><a href="{% url 'accounts:register' %}">Join</a>{% endif %}
+</nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>GainzFit gym</footer>
+</body>
+</html>

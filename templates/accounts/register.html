@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Join GainzFit | GainzFit{% endblock %}
+{% block content %}
+<h1>Join GainzFit</h1>
+<form class="card" method="post">{% csrf_token %}{{ form.as_p }}<button class="button">Create account</button></form>
+{% endblock %}
