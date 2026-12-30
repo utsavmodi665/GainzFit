@@ -1,5 +1,15 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
+from .forms import GymTourRequestForm
 
 
 def index(request):
-    return render(request, 'page.html', {'title': 'Gym tours', 'intro': 'Visit GainzFit and explore the facilities. Tour booking will be added in the next development phase.'})
+    if request.method == 'POST':
+        form = GymTourRequestForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Your gym tour request has been received. The team can confirm the time with you.')
+            return redirect('gym_tours:index')
+    else:
+        form = GymTourRequestForm()
+    return render(request, 'gym_tours/index.html', {'form': form})

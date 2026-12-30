@@ -1,5 +1,15 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
+from .forms import MembershipEnquiryForm
 
 
 def index(request):
-    return render(request, 'page.html', {'title': 'Membership enquiries', 'intro': 'Interested in joining GainzFit? Membership enquiry processing will be added in the next development phase.'})
+    if request.method == 'POST':
+        form = MembershipEnquiryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Thank you. Your membership enquiry has been received.')
+            return redirect('membership_enquiries:index')
+    else:
+        form = MembershipEnquiryForm()
+    return render(request, 'membership_enquiries/index.html', {'form': form})
