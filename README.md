@@ -48,7 +48,5 @@ Open http://127.0.0.1:8000/ . Admin: http://127.0.0.1:8000/admin/ .
 ## Before publishing
 Replace the generic facility descriptions with confirmed gym information. Add the approved gym address, phone, email, opening hours, program timetable and approved images. The current contact page deliberately does not invent those details. Do not commit `.env`, `.secret_key`, `db.sqlite3`, private media uploads or virtual environments.
 
-## GitHub commit suggestion
-`Complete Week 2 public website pages and enquiry forms`
 
 Edit opening hours and contact details in `core/content.py`.
